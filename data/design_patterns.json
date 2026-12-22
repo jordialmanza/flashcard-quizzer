@@ -1,0 +1,12 @@
+{
+  "cards": [
+    {"front": "Which pattern lets you swap algorithms at runtime behind a common interface?", "back": "Strategy"},
+    {"front": "Which pattern creates objects without the caller naming the concrete class?", "back": "Factory"},
+    {"front": "Which pattern adds behaviour to an object by wrapping it?", "back": "Decorator"},
+    {"front": "Which pattern hides how data is stored behind collection-like methods?", "back": "Repository"},
+    {"front": "Which pattern notifies subscribers when an object's state changes?", "back": "Observer"},
+    {"front": "Which pattern guarantees a class has only one instance?", "back": "Singleton"},
+    {"front": "Which pattern converts one interface into another that clients expect?", "back": "Adapter"},
+    {"front": "Which pattern builds a complex object step by step?", "back": "Builder"}
+  ]
+}

@@ -1,0 +1,34 @@
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+extend-exclude = "/(venv|env|\\.venv|htmlcov)/"
+
+[tool.isort]
+profile = "black"
+skip = ["venv", "env", ".venv", "htmlcov", ".claude"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+exclude = ["^venv/", "^env/", "^\\.venv/", "^htmlcov/", "^build/"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+# Tests use pytest fixtures whose types come from pytest itself.
+disallow_untyped_decorators = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = ["venv/*", "env/*", ".venv/*", "tests/*", "htmlcov/*"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]
