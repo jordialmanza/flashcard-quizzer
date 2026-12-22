@@ -321,6 +321,7 @@ def test_help_lists_every_flag() -> None:
         "--stats",
         "--limit",
         "--seed",
+        "--no-reveal",
         "--export",
         "--stats-file",
         "--no-save",
@@ -395,3 +396,15 @@ def test_stats_file_that_is_a_directory(write_deck: WriteDeck, tmp_path: Path) -
     assert "Statistics were not saved" in out
     assert (folder / "important.txt").read_text(encoding="utf-8") == "keep me"
     assert not (tmp_path / "mydir.corrupt").exists()
+
+
+def test_no_reveal_hides_the_right_answer(write_deck: WriteDeck) -> None:
+    """--no-reveal says "Incorrect." without giving the answer away."""
+    deck = write_deck(DECK)
+    args = ["-m", "adaptive", "-f", str(deck), "--no-save", "-n", "3"]
+    _, hidden, _ = run_app([*args, "--no-reveal"], ["wrong", "x", "y"])
+    _, shown, _ = run_app(args, ["wrong", "x", "y"])
+    assert "Incorrect." in hidden
+    assert "The answer is" not in hidden
+    assert "Application Programming Interface" not in hidden
+    assert "The answer is: Application Programming Interface" in shown

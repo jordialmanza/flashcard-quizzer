@@ -126,6 +126,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="do not save this session's statistics",
     )
     parser.add_argument(
+        "--no-reveal",
+        action="store_true",
+        help="do not show the right answer after a wrong one (test yourself)",
+    )
+    parser.add_argument(
         "--no-color",
         action="store_true",
         help="disable coloured output",
@@ -293,6 +298,7 @@ def main(
             input_func=input_func,
             output=out,
             use_color=False if args.no_color else None,
+            reveal_answers=not args.no_reveal,
         )
         return play(args, repository, ui, err)
     except KeyboardInterrupt:

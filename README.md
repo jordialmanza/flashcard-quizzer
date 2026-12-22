@@ -42,6 +42,8 @@ agent (Claude Code) and reviewing what it produced. See
 * **CSV export** (`--export results.csv`): one row per answer, ready for Excel
   or Google Sheets (formula-like text is neutralised against CSV injection).
 * **Question limit** (`-n/--limit N`): works with every mode (Decorator pattern).
+* **Test-yourself mode** (`--no-reveal`): after a wrong answer, only "Incorrect."
+  is shown, so you cannot just retype the answer when the card comes back.
 * **Logging** (`--log-file quiz.log`, `-v` for debug detail).
 
 ## Requirements
@@ -69,6 +71,7 @@ python main.py --mode random --file data/glossary.json --seed 7
 python main.py -m adaptive -f data/python_basics.json
 python main.py -m adaptive -f data/ai_concepts.json -n 5
 python main.py -f data/glossary.json --export results.csv
+python main.py -m adaptive -f data/ai_concepts.json --no-reveal
 python main.py --stats
 python main.py --stats -f data/python_basics.json
 ```
@@ -80,6 +83,7 @@ python main.py --stats -f data/python_basics.json
 | `--stats` | Show saved statistics and exit |
 | `-n, --limit N` | Ask at most N questions |
 | `--seed N` | Seed for random mode |
+| `--no-reveal` | Do not show the right answer after a wrong one |
 | `--export CSV` | Save every answer to a CSV file |
 | `--stats-file PATH` | Where statistics are stored |
 | `--no-save` | Do not save this session |

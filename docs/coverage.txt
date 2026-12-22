@@ -4,13 +4,13 @@ Name                    Stmts   Miss Branch BrPart  Cover   Missing
 -------------------------------------------------------------------
 data_loader.py             59      4     26      2    91%   140, 145-147
 exporter.py                22      0      2      0   100%
-main.py                   107      0     14      0   100%
+main.py                   108      0     14      0   100%
 quiz_engine.py            189      0     50      0   100%
 stats.py                  100      0     22      0   100%
-ui.py                      81      0     14      0   100%
+ui.py                      84      0     16      0   100%
 utils/__init__.py           0      0      0      0   100%
 utils/file_handler.py      44      0      0      0   100%
 -------------------------------------------------------------------
-TOTAL                     602      4    128      2    99%
+TOTAL                     606      4    130      2    99%
 Coverage HTML written to dir htmlcov
-109 passed in 1.01s
+110 passed in 1.00s

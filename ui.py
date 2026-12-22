@@ -147,6 +147,7 @@ class ConsoleUI:
         input_func: Callable[[str], str] = input,
         output: TextIO | None = None,
         use_color: bool | None = None,
+        reveal_answers: bool = True,
     ) -> None:
         """Set up input, output and colour handling.
 
@@ -154,10 +155,12 @@ class ConsoleUI:
             input_func: Function that shows a prompt and returns a line.
             output: Stream to write to; defaults to ``sys.stdout``.
             use_color: Force colours on or off; ``None`` auto-detects.
+            reveal_answers: Show the right answer after a wrong one.
         """
         self._input = input_func
         self._out = output if output is not None else sys.stdout
         self._color = supports_color(self._out) if use_color is None else use_color
+        self._reveal = reveal_answers
 
     def _paint(self, text: str, *codes: str) -> str:
         """Wrap ``text`` in ANSI codes when colours are on."""
@@ -202,18 +205,21 @@ class ConsoleUI:
         return self._input("> ")
 
     def show_feedback(self, record: AnswerRecord) -> None:
-        """Print green "Correct!" or red "Incorrect" with the right answer.
+        """Print green "Correct!" or red "Incorrect" (with the right answer
+        unless revealing is turned off).
 
         Args:
             record: The answer that was just checked.
         """
         if record.correct:
             self._write(self._paint("Correct!", GREEN, BOLD))
-        else:
+        elif self._reveal:
             self._write(
                 self._paint("Incorrect.", RED, BOLD)
                 + f" The answer is: {record.card.back}"
             )
+        else:
+            self._write(self._paint("Incorrect.", RED, BOLD))
 
     def show_message(self, text: str) -> None:
         """Print an informational message.
