@@ -1,0 +1,14 @@
+{
+  "cards": [
+    {"front": "What do we call a model trained on huge amounts of text to predict the next token? (3-letter acronym)", "back": "LLM"},
+    {"front": "What is the instruction or text you give an AI model called?", "back": "prompt"},
+    {"front": "What is the small unit of text (a word or part of a word) that a language model reads and writes?", "back": "token"},
+    {"front": "What do we call it when a model states something false with confidence?", "back": "hallucination"},
+    {"front": "Which technique retrieves relevant documents and adds them to the prompt? (3-letter acronym)", "back": "RAG"},
+    {"front": "What is a list of numbers that represents the meaning of a text called?", "back": "embedding"},
+    {"front": "What do we call an AI that plans steps and uses tools to complete a task on its own?", "back": "agent"},
+    {"front": "What is the maximum amount of text a model can take into account at once called?", "back": "context window"},
+    {"front": "Which setting controls how random a model's answers are?", "back": "temperature"},
+    {"front": "What is further training of an existing model on your own examples called?", "back": "fine-tuning"}
+  ]
+}

@@ -67,7 +67,7 @@ python main.py --help
 python main.py -f data/glossary.json                      # sequential (default)
 python main.py --mode random --file data/glossary.json --seed 7
 python main.py -m adaptive -f data/python_basics.json
-python main.py -m adaptive -f data/design_patterns.json -n 5
+python main.py -m adaptive -f data/ai_concepts.json -n 5
 python main.py -f data/glossary.json --export results.csv
 python main.py --stats
 python main.py --stats -f data/python_basics.json
@@ -146,7 +146,7 @@ ui.py                   console interface, colours, summary and history tables
 stats.py                StatsRepository: statistics saved between sessions
 exporter.py             CSV export
 utils/file_handler.py   JSON read/write with friendly errors (atomic writes)
-data/                   decks (glossary, python_basics, design_patterns)
+data/                   decks (glossary, python_basics, ai_concepts)
 tests/                  pytest suite
 docs/                   architecture, AI interaction log, report
 ```

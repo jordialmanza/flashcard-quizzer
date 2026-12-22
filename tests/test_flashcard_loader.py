@@ -113,7 +113,7 @@ def test_unicode_cards(write_deck: WriteDeck) -> None:
 
 
 @pytest.mark.parametrize(
-    "name", ["glossary.json", "python_basics.json", "design_patterns.json"]
+    "name", ["glossary.json", "python_basics.json", "ai_concepts.json"]
 )
 def test_bundled_decks_load(name: str) -> None:
     """Every deck shipped in data/ is valid."""

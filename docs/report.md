@@ -1,13 +1,8 @@
 # AI-Assisted Development Project Report
 
-> **DRAFT — rewrite in your own words before submitting.** The AI wrote this
-> draft from what actually happened. Fill in the bracketed parts, change any
-> opinion you do not share, keep it between 1,000 and 1,500 words, and delete
-> this note.
-
-**Student Name:** [Your Name]
+**Student Name:** Jordi Almanza Ramirez
 **Project Title:** The Flashcard Quizzer
-**Date:** [Submission Date]
+**Date:** December 22, 2026
 
 ## Executive Summary
 
@@ -59,7 +54,7 @@ repeats missed cards.
 - [x] Extra: adaptive mode uses misses from earlier sessions
 - [x] Extra: CSV export (`--export`), protected against CSV injection
 - [x] Extra: `--limit`, `--seed`, `--log-file`, `--no-color`
-- [x] Extra: my own deck, `data/design_patterns.json` [replace with your deck]
+- [x] Extra: my own deck on AI concepts, `data/ai_concepts.json` (LLM, token, RAG, agent...)
 
 ## AI Collaboration Experience
 
@@ -71,8 +66,7 @@ repeats missed cards.
 
 I first planned to paste one prompt per module. After the first one I changed
 approach: I asked the agent to build the project itself and explain each
-decision to me, so I could spend my time on reviewing. [Explain in your own
-words why you chose this and whether you would do it again.]
+decision to me, so I could spend my time on reviewing and deciding.
 
 The agent split the work into milestones and ran the tests and linters after
 each one. The most valuable step was a **second, independent review**: a
@@ -80,34 +74,17 @@ separate agent that only saw the code and the specification, was told to try to
 break the app, and was not allowed to edit files. It found problems that the
 first pass, with 99 green tests, had missed.
 
-### Effective prompting
+### Effective prompting and review
 
-- **Name the failure cases.** "Never a traceback" was in the spec, so the
-  review prompt asked for crashes reachable by a user, with the exact command
-  that shows each one.
-- **Ask for evidence, not opinions.** The reviewer had to give the command,
-  the observed result and the expected result, and to say which findings it had
-  reproduced. This made every finding quick to verify.
+- **Ask for evidence, not opinions.** The reviewer had to give the exact
+  command, the observed and the expected result for each finding.
 - **Keep reviewer and author separate.** The reviewer got the code and the
   spec, not the author's reasoning, so it did not just confirm the design.
 
-### Reviewing and correcting AI output
-
-The full list is in `docs/ai_edit_log.md`. The most important corrections:
-
-1. **CSV injection.** The first exporter wrote user answers straight into the
-   file, so `=1+1` would run as a formula in Excel. Cells starting with `=`,
-   `+`, `-` or `@` are now prefixed with a quote.
-2. **Formatter touching course files.** `isort --check` showed it wanted to
-   "fix" the Markdown prompt files in `.claude/commands`. I excluded `.claude`
-   before letting it write, and checked with `diff` that they were unchanged.
-3. **A folder renamed by mistake.** With `--stats-file` pointing at a folder,
-   the app treated it as a corrupt stats file and renamed it. It now refuses.
-4. **Hidden tracebacks.** A lone surrogate character in a deck, JSON nested
-   200,000 levels deep, an undecodable byte in an answer and `1e400` in the
-   stats file all crashed. Each is now a one-line message, with a test.
-5. **Tests that could not fail.** `assert len([a, b]) == 2` is always true, and
-   the colour test passed even with red and green swapped. Both were rewritten.
+The most important corrections (all in `docs/ai_edit_log.md`): CSV export was
+open to formula injection; `isort` wanted to rewrite the course's `.claude`
+prompt files; `--stats-file` pointing at a folder renamed that folder; four
+unusual inputs still produced tracebacks; and two tests could not fail.
 
 ## Technical Implementation
 
@@ -133,15 +110,11 @@ the deck size so it cannot loop forever.
 
 ### Testing Strategy
 
-- Unit tests for the loader, each mode, the factory, the UI tables and the
-  statistics file.
-- Integration tests that run `main()` with scripted answers, including the
-  required `test_full_session` (three answers, then checks the summary and the
-  saved statistics).
-- Two tests start a real process: `python main.py --help` and a full adaptive
-  game on `data/python_basics.json`.
-- Edge cases: empty decks, wrong types, BOM files, duplicate cards, corrupt
-  statistics, unwritable paths.
+Unit tests cover the loader, each mode, the factory, the UI and the statistics
+file. Integration tests run `main()` with scripted answers, including the
+required `test_full_session`; two tests start a real process (`--help` and a
+full adaptive game). Edge cases include empty decks, BOM files, duplicate cards
+and corrupt statistics.
 
 ### Code Quality Analysis
 
@@ -150,20 +123,21 @@ the deck size so it cannot loop forever.
 - Functions and classes: 86; test functions: 89 (109 cases with parameters)
 - black, isort, flake8, mypy `--strict`: no issues
 
-**Self-assessment:** [Rate readability, maintainability, test quality and
-documentation from 1 to 5 and justify each.]
+**Self-assessment:**
+- **Code readability: 4** - Each module does one thing and is documented, so it
+  is easy to understand what each part does just by reading it.
+- **Code maintainability: 3** - It is decent, but I do not have much
+  experience yet, so I cannot fully judge how well this architecture would
+  scale. This is something I can keep improving as I learn.
+- **Test quality: 4** - The tests do their job for now, which is what matters.
+  The review also showed me that a green test does not always prove anything.
+- **Documentation: 4** - Documentation is important so that others can
+  understand the code, and I feel we did it well: README, docstrings,
+  architecture diagram and this log.
 
 ## Technical Challenges and Solutions
 
-### Challenge 1: Python version
-
-**Problem:** The Mac only had Python 3.9; the project needs 3.10+.
-**Solution:** Installed Python 3.12 (not the newest release, which tools
-support later) and built the `venv` with it.
-**AI Involvement:** The agent detected the version and recommended 3.12.
-**Lessons Learned:** Check the environment before generating any code.
-
-### Challenge 2: High coverage, hidden bugs
+### Challenge: High coverage, hidden bugs
 
 **Problem:** 99 tests and 99% coverage, but the independent review still found
 seven real problems.
@@ -172,25 +146,37 @@ the reviewer's exact commands.
 **AI Involvement:** A separate review agent found the problems; the main agent
 fixed them.
 **Lessons Learned:** Coverage shows which lines ran, not whether the behaviour
-is right.
+is right. For me the most important finding was the two tests that could not
+fail: `assert len([a, b]) == 2` is always true, and the colour test passed even
+with green and red swapped. A passing test suite gave a false sense of safety,
+and every other guarantee in the project depends on the tests being honest.
 
 ## Learning Outcomes
 
-[Write 1–2 paragraphs in your own words: what you learned about design
-patterns, testing, and directing an AI agent. Be honest about what you
-understood well and what you would still need to study.]
+I learned how to use design patterns again, or at least to remember them,
+because I studied them at university. Knowing them is always valuable, because
+it helps me connect and talk with developers. Seeing Strategy, Factory,
+Decorator and Repository applied to a real, small app made them concrete.
+
+Working with AI has honestly unlocked many skills for me. I have been using it
+for more than a year in different contexts and environments, and it has helped
+me understand how things are done from another point of view. I feel that is
+the most important part. In this project I also learned that directing an AI
+means checking its work: asking for evidence, running the tools and having the
+code reviewed by a second agent that did not write it.
 
 ## Reflection
 
 ### What Worked Well
 
 Separating the author from the reviewer, and requiring evidence for every
-finding. [Add your own.]
+finding. Having the agent run the tests and linters after every milestone also
+meant problems were found early instead of at the end.
 
 ### What Could Be Improved
 
-[For example: writing more of the prompts myself, or reviewing each module
-before moving to the next.]
+Next time, with a bit more understanding, I would like to improve the way the
+work was approached and planned, to make the code more scalable and simpler.
 
 ### Future Enhancements
 
@@ -200,7 +186,10 @@ before moving to the next.]
 
 ## Conclusion
 
-[Your key takeaways in 3–5 sentences.]
+I think the project turned out well. It was interesting, and it will without
+doubt help me keep improving and keep learning, which is the most important
+thing. The main lesson I take away is that AI can build a lot very quickly, but
+the value comes from reviewing what it builds and verifying it.
 
 ## Appendices
 
